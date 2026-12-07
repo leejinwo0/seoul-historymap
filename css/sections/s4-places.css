@@ -93,8 +93,6 @@
     overflow-y: auto;
     transition: opacity var(--dur-base) ease;
     overscroll-behavior: contain;
-    -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent);
-    mask-image: linear-gradient(180deg, #000 88%, transparent);
 }
 
 .places-list.is-off {

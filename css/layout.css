@@ -164,10 +164,12 @@
 }
 
 .sec-desc {
-    max-width: 560px;
+    max-width: 680px;
     color: var(--text-soft);
     font-size: 15px;
     line-height: 1.85;
+    text-align: justify;
+    word-break: break-all;
 }
 
 /* ---------- 4. 버튼 · 칩 ---------- */
@@ -404,8 +406,9 @@
 /* 페이지 하단 '지도 위에서 그날을 다시 걸어보세요' 영역 */
 .cta {
     position: relative;
+    margin-bottom: var(--sheet-gap);
     padding: 120px var(--sheet-pad-x) 110px;
-    border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
+    border-radius: var(--sheet-radius);
     text-align: center;
     overflow: hidden;
     isolation: isolate;
@@ -431,7 +434,7 @@
 /* 푸터: 좌측 로고 | 지도 | 자료 출처 */
 .site-footer {
     padding: 60px var(--sheet-pad-x) 30px;
-    border-radius: 0 0 var(--sheet-radius) var(--sheet-radius);
+    border-radius: var(--sheet-radius);
     background: var(--sheet-bg);
 }
 

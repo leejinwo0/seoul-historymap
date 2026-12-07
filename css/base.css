@@ -9,7 +9,7 @@
     --frame-radius: 28px;
     /* 지도 틀 모서리 */
     --sheet-pad-x: clamp(1.25rem, 4.8vw, 4.375rem);
-    --sheet-pad-top: clamp(3.5rem, 7vw, 6rem);
+    --sheet-pad-top: clamp(2.5rem, 4.5vw, 4rem);
     --sheet-bg: #1a1614;
     /* 섹션 패널 배경 */
     --sheet-bg-raised: #241e1b;
