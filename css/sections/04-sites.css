@@ -128,7 +128,7 @@
 }
 
 /* ---------- 마커 ---------- */
-/* 핀 이미지 하단 꼭짓점 = 장소 좌표 (s4-places.js iconAnchor 하단 중앙) */
+/* 핀 이미지 하단 꼭짓점 = 장소 좌표 (04-sites.js iconAnchor 하단 중앙) */
 .place-pin {
     position: relative;
     display: block;
@@ -139,16 +139,16 @@
 
 /* 기본 마커: 중요 지점 · 시위 장소 축소형 */
 .place-pin-hub {
-    background-image: url("../../assets/images/markers/places/marker-important-place-zoomout.png");
+    background-image: url("../../assets/images/markers/sites/important.png");
 }
 
 .place-pin-site {
-    background-image: url("../../assets/images/markers/places/marker-demonstration-place-zoomout.png");
+    background-image: url("../../assets/images/markers/sites/protest.png");
 }
 
-/* 선택 장소 마커: 확대형 (s4-places.js PIN_ICONS active) */
+/* 선택 장소 마커: 확대형 (04-sites.js PIN_ICONS active) */
 .place-pin.is-active {
-    background-image: url("../../assets/images/markers/places/marker-place-zoomin.png");
+    background-image: url("../../assets/images/markers/sites/selected.png");
 }
 
 .place-pin::after {
@@ -184,7 +184,7 @@
     border-top: 1px solid var(--sheet-line);
 }
 
-.mini-stats>div {
+.mini-stats > div {
     display: flex;
     flex-direction: row-reverse;
     justify-content: center;
@@ -204,13 +204,13 @@
     font-size: 13px;
 }
 
-/* ---------- 상세 항목 (s4-places.js buildDesc, 상세 항목 있는 장소의 팝업 · 모바일 시트 설명) ---------- */
+/* ---------- 상세 항목 (04-sites.js buildDesc, 상세 항목 있는 장소의 팝업 · 모바일 시트 설명) ---------- */
 /* 팝업 설명 영역 높이 확대 (기본 180px) */
 #map-s4 .popup-desc.is-rich {
     max-height: 280px;
 }
 
-.place-sec+.place-sec {
+.place-sec + .place-sec {
     margin-top: 14px;
     padding-top: 12px;
     border-top: 1px solid var(--sheet-line);
@@ -277,12 +277,12 @@
     color: var(--white);
 }
 
-/* 확대 상태(s4-places.js .is-zoomed): 호버 툴팁 숨김 → 팝업만 표시 */
+/* 확대 상태(04-sites.js .is-zoomed): 호버 툴팁 숨김 → 팝업만 표시 */
 #map-s4.is-zoomed .place-tooltip {
     display: none;
 }
 
-/* ---------- 모바일 상세 시트 (더보기 클릭 시, uiUtils.js openSheet) ---------- */
+/* ---------- 모바일 상세 시트 (더보기 클릭 시, ui.js openSheet) ---------- */
 .place-sheet-title {
     margin-top: 10px;
     font-family: var(--font-serif);
@@ -344,7 +344,7 @@
         max-width: 72vw;
     }
 
-    .mini-stats>div {
+    .mini-stats > div {
         flex-direction: column-reverse;
         align-items: center;
         gap: 0;

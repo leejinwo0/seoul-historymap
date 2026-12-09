@@ -1,11 +1,11 @@
-/* 01 시대의 부름: 배경 카드 4종 (s1-era.js 렌더링) + 세계지도(OSM, 서울 확대 시 스마트서울맵) / 모바일(560px 이하): 카드 설명 숨김(사진 클릭 시 상세 지도 포함 모달 표시), 세계지도 가로형 비율 고정, 상시 라벨 숨김 */
+/* 01 시대의 부름: 배경 카드 4종 (01-background.js 렌더링) + 세계지도(OSM, 서울 확대 시 스마트서울맵) / 모바일(560px 이하): 카드 설명 숨김(사진 클릭 시 상세 지도 포함 모달 표시), 세계지도 가로형 비율 고정, 상시 라벨 숨김 */
 .era-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 16px;
 }
 
-/* 카드: 클릭 시 세계지도 해당 위치 이동 (s1-era.js) */
+/* 카드: 클릭 시 세계지도 해당 위치 이동 (01-background.js) */
 .era-card {
     display: flex;
     flex-direction: column;
@@ -251,12 +251,12 @@
     border-bottom-color: rgba(var(--black-rgb), 0.78);
 }
 
-/* 확대 상태(s1-era.js .is-zoomed): 상시 라벨 숨김 → 팝업만 표시 */
+/* 확대 상태(01-background.js .is-zoomed): 상시 라벨 숨김 → 팝업만 표시 */
 .is-zoomed .era-tooltip {
     display: none;
 }
 
-/* 확대 상태(s1-era.js .is-zoomed) · 장소 선택 중(.has-active): 상시 라벨 숨김 → 팝업만 표시 */
+/* 확대 상태(01-background.js .is-zoomed) · 장소 선택 중(.has-active): 상시 라벨 숨김 → 팝업만 표시 */
 .is-zoomed .era-tooltip,
 .has-active .era-tooltip {
     display: none;
@@ -339,12 +339,12 @@
 }
 
 /* 확대 상태: 세계지도 확대(#map-s1.is-zoomed) · 스마트서울맵 표시(.is-seoul) → 전체 보기 + 확대/축소 표시 */
-#map-s1.is-zoomed~.map-view-ctrl,
+#map-s1.is-zoomed ~ .map-view-ctrl,
 .era-map.is-seoul .map-view-ctrl {
     display: flex;
 }
 
-/* ---------- 서울 확대: 스마트서울맵 (s1-era.js 서울 지점 선택 · 서울 범위 확대 시 표시) ---------- */
+/* ---------- 서울 확대: 스마트서울맵 (01-background.js 서울 지점 선택 · 서울 범위 확대 시 표시) ---------- */
 /* 세계지도 · 스마트서울맵 쌓임 맥락 분리 (Leaflet 내부 레이어 섞임 방지), 전환 시 서서히 표시 */
 #map-s1 {
     z-index: 0;
@@ -369,7 +369,7 @@
     display: none !important;
 }
 
-/* ---------- 모바일 사진 확대 모달 (s1-era.js openEraModal, .global-modal.is-era): 제목 → 위치 → 상세 지도 → 사진 → 설명 ---------- */
+/* ---------- 모바일 사진 확대 모달 (01-background.js openEraModal, .global-modal.is-era): 제목 → 위치 → 상세 지도 → 사진 → 설명 ---------- */
 /* 기본 모달 이미지 숨김: 사진은 캡션 영역 안 지도 아래에 표시 */
 .global-modal.is-era .global-modal-content {
     display: none;

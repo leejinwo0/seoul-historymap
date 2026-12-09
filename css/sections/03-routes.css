@@ -169,7 +169,7 @@
     transform: rotate(90deg);
 }
 
-/* 활성 카드 재클릭 접힘 (s3-routes.js .is-collapsed): 화살표 원위치 */
+/* 활성 카드 재클릭 접힘 (03-routes.js .is-collapsed): 화살표 원위치 */
 .route-card.is-active.is-collapsed .route-card-arrow {
     transform: none;
 }
@@ -203,7 +203,7 @@
     padding-bottom: 0;
 }
 
-/* ---------- 경유지 ㄹ자 타임라인 (s3-routes.js renderSnake) ---------- */
+/* ---------- 경유지 ㄹ자 타임라인 (03-routes.js renderSnake) ---------- */
 /* 한 줄 3곳, 홀수 줄 왼쪽→오른쪽 / 짝수 줄 오른쪽→왼쪽 / 가로선: 줄마다 --line-l ~ --line-r 구간 / 꺾임선: 줄 끝 반원 점선으로 다음 줄 연결 */
 .route-timeline {
     --dot: 12px;
@@ -225,7 +225,7 @@
     list-style: none;
 }
 
-.route-snake-row+.route-snake-row {
+.route-snake-row + .route-snake-row {
     margin-top: var(--row-gap);
 }
 
@@ -387,7 +387,7 @@
     font-weight: 500;
 }
 
-/* 크게 보기 버튼 (우측, 지도 전환 토글 아래): 아이콘 + 글자 한 줄 (s3-routes.js renderExpandBtn) */
+/* 크게 보기 버튼 (우측, 지도 전환 토글 아래): 아이콘 + 글자 한 줄 (03-routes.js renderExpandBtn) */
 .route-zoom {
     top: 76px;
     right: 16px;
@@ -417,7 +417,7 @@
     line-height: 1;
 }
 
-.route-zoom button+button {
+.route-zoom button + button {
     border-top: 1px solid var(--sheet-line);
 }
 
@@ -580,7 +580,7 @@
     box-shadow: 0 0 0 4px rgba(217, 89, 76, 0.35);
 }
 
-/* ---------- 지도 CSS 배율 보정 (s3-routes.js setMapScale) ---------- */
+/* ---------- 지도 CSS 배율 보정 (03-routes.js setMapScale) ---------- */
 /* 지도 영역 scale(--map-scale) 적용 시 컨트롤·마커 크기 유지 → 역배율 적용 */
 #map-s3 .custom-map-toggle {
     transform: scale(calc(1 / var(--map-scale, 1)));
@@ -659,7 +659,7 @@
     background: #c8372b;
 }
 
-/* 이동경로 기준 지점 (s3-routes.js LANDMARK_IDS): 파란 점(18px, 아이콘 10px 기준 음수 여백으로 중심 유지) + 점 위 콜아웃 상자 · 세로 지시선 (섹션1 상시 라벨 .era-tooltip과 동일 상자 스타일), .leaflet-container 추가로 Leaflet 기본 divIcon 배경·테두리 재정의 */
+/* 이동경로 기준 지점 (03-routes.js LANDMARK_IDS): 파란 점(18px, 아이콘 10px 기준 음수 여백으로 중심 유지) + 점 위 콜아웃 상자 · 세로 지시선 (섹션1 상시 라벨 .era-tooltip과 동일 상자 스타일), .leaflet-container 추가로 Leaflet 기본 divIcon 배경·테두리 재정의 */
 .leaflet-container .route-landmark {
     border: none;
     background: none;
@@ -725,7 +725,6 @@
 
 /* ---------- 반응형: 지도 상단, 제목·탭·카드 하단 ---------- */
 @media (max-width: 1024px) {
-
     /* 한 열 배치: minmax(0, 1fr) → 한 줄 고정 글자(경유지 목록)가 열 너비를 화면 밖으로 늘리지 않도록 제한 */
     .routes {
         grid-template-columns: minmax(0, 1fr);

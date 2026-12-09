@@ -4,15 +4,15 @@
 // 경로 카드 클릭 → 활성 경로 강조(빨간 점선 흐름) + 출발/도착 마커 + 경로 범위로 이동
 // 경로 7종 공통 배율: 경로별 맞춤 배율 최솟값 + 보정(PC ZOOM_UP / 모바일 ZOOM_UP_MOBILE), 기본지도는 정수 줌 표시 + 남는 배율은 지도 영역 CSS 확대·축소로 보정
 // 모바일(1024px 이하): 좌상단 경로 정보 패널 · 크게 보기 버튼 숨김
-// 우측 하단 보기 컨트롤: 처음 화면(현재 경로 다시 맞춤) + 확대/축소 (mapUtils.js)
+// 우측 하단 보기 컨트롤: 처음 화면(현재 경로 다시 맞춤) + 확대/축소 (map.js)
 // 활성 카드: 경유지 ㄹ자 타임라인(한 줄 3곳) + 경로 설명 · 자료출처(※) 펼침/접힘, 활성 카드 재클릭 시 접기/펼치기
 // 경로 재생: 경로선 좌표를 따라 표시점 이동, 진행률 막대·퍼센트 연동 (경유지별 좌표 미제공 → 진행률만 표시)
 // 크게 보기(PC): 지도 프레임(정보·재생 패널 포함)을 화면 전체 팝업으로 확대, 닫기 버튼·Esc·배경 클릭으로 복귀, 버튼은 아이콘 + 글자(크게 보기 / 닫기) 표시
 // 지도 프레임 크기 변경 시 현재 경로 다시 맞춤 (모니터·창 크기와 관계없이 같은 화면 구성)
 // 이동경로 기준 지점 10곳: 중요 지점 · 시위 장소 중 콘텐츠 ID 지정 지점을 점 + 장소명 라벨로 상시 표시 (경로 선택과 무관, 장소명 · 좌표는 API 데이터 사용)
-import { fetchTimeTravelData, MAP_ENDPOINTS } from "../../services/mapService.js";
-import { createStoryMap } from "../utils/mapUtils.js";
-import { setStat } from "../utils/uiUtils.js";
+import { fetchTimeTravelData, MAP_ENDPOINTS } from "../services/map-api.js";
+import { createStoryMap } from "../utils/map.js";
+import { setStat } from "../utils/ui.js";
 
 // 경로 구성: 구분 key(탭 버튼 data-group 값과 일치) · 표시명 · 테마 콘텐츠 ID(COT_CONTS_ID, 표시 순서) / 목록 순번(RNUM)은 다른 콘텐츠 사용 여부 변경 시 바뀜 → 콘텐츠 ID 기준
 const ROUTE_GROUPS = [

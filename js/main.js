@@ -5,21 +5,21 @@
    - 2단계: 스마트서울맵 API 스크립트 로드 후 지도 섹션(02~05) 초기화
    - 모듈 경로: 현재 파일 기준 상대경로 (컨텍스트 패스 하위 배포 대응, 루트 절대경로 미사용)
 ======================================================= */
-import { loadSeoulMapAPI } from "./utils/mapUtils.js";
-import { initGlobalUI, initGlobalModal } from "./utils/uiUtils.js";
-import { initHero } from "./sections/s0-hero.js";
-import { initEra } from "./sections/s1-era.js";
-import { initPledge } from "./sections/s2-pledge.js";
-import { initRoutes } from "./sections/s3-routes.js";
-import { initPlaces } from "./sections/s4-places.js";
-import { initActivists } from "./sections/s5-activists.js";
-import { initLegacy } from "./sections/s6-legacy.js";
+import { loadSeoulMapAPI } from "./utils/map.js";
+import { initGlobalUI, initGlobalModal } from "./utils/ui.js";
+import { initIntro } from "./sections/00-intro.js";
+import { initBackground } from "./sections/01-background.js";
+import { initPreparation } from "./sections/02-preparation.js";
+import { initRoutes } from "./sections/03-routes.js";
+import { initSites } from "./sections/04-sites.js";
+import { initActivists } from "./sections/05-activists.js";
+import { initLegacy } from "./sections/06-legacy.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
     // 1단계: 스마트서울맵 API 불필요 영역
     initGlobalModal();
-    initHero();
-    initEra();
+    initIntro();
+    initBackground();
     initLegacy();
     initGlobalUI();
 
@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     // 지도 섹션: 섹션별 오류가 다른 섹션 초기화를 막지 않도록 개별 실행
-    const results = await Promise.allSettled([initPledge(), initRoutes(), initPlaces(), initActivists()]);
+    const results = await Promise.allSettled([initPreparation(), initRoutes(), initSites(), initActivists()]);
 
     results.forEach((result, index) => {
         if (result.status === "rejected") console.error(`지도 섹션 ${index + 2} 초기화 오류:`, result.reason);

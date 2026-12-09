@@ -1,5 +1,5 @@
-/* 06 남겨진 유산: 헌법 전문 인용 + 역사적 의의 펼침 목록 */
-/* ---------- 헌법 전문 ---------- */
+/* 06 남겨진 유산: 헌법 전문 인용 + 역사적 의의 펼침 목록 (06-legacy.js 렌더링, 데이터 js/data/content.js S6_QUOTE · S6_LEGACY) / 모바일(768px 이하): 인용 여백 축소, 영문 제목 줄바꿈, 펼침 본문 들여쓰기 해제 */
+/* ---------- 헌법 전문 (#s6-quote) ---------- */
 .legacy-quote {
     position: relative;
     padding: 34px 40px;
@@ -63,7 +63,7 @@
     box-decoration-break: clone;
 }
 
-/* ---------- 의의 펼침 목록 ---------- */
+/* ---------- 의의 펼침 목록 (#s6-legacy, 제목 행 클릭 시 .is-open) ---------- */
 .legacy-list {
     margin-top: 18px;
     border-top: 1px solid var(--sheet-line);
@@ -163,7 +163,7 @@
     transform: translate(-50%, -50%) rotate(0deg);
 }
 
-/* 펼침: grid-template-rows 0fr → 1fr 전환 */
+/* 펼침: grid-template-rows 0fr → 1fr 전환 (06-legacy.js .is-open) */
 .legacy-body {
     display: grid;
     grid-template-rows: 0fr;

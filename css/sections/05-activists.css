@@ -13,13 +13,13 @@
     display: block;
     width: 100%;
     height: 100%;
-    background: url("../../assets/images/markers/peoples/marker-people-blue.png") center bottom / contain no-repeat;
+    background: url("../../assets/images/markers/activists/blue.png") center bottom / contain no-repeat;
     filter: drop-shadow(0 4px 6px rgba(var(--black-rgb), 0.5));
 }
 
-/* 선택 인물 마커: 빨간색 (s5-activists.js makePinIcon active) */
+/* 선택 인물 마커: 빨간색 (05-activists.js makePinIcon active) */
 .person-pin.is-active {
-    background-image: url("../../assets/images/markers/peoples/marker-people-red.png");
+    background-image: url("../../assets/images/markers/activists/red.png");
 }
 
 /* ---------- 지도 팝업 닫기 버튼 · 확대 상태 툴팁 ---------- */
@@ -58,7 +58,7 @@
     color: var(--white);
 }
 
-/* 확대 상태(s5-activists.js .is-zoomed): 호버 툴팁 숨김 → 팝업만 표시 */
+/* 확대 상태(05-activists.js .is-zoomed): 호버 툴팁 숨김 → 팝업만 표시 */
 #map-s5.is-zoomed .place-tooltip {
     display: none;
 }
@@ -145,7 +145,7 @@
     border-top: 1px solid var(--sheet-line);
 }
 
-.profile-info>div {
+.profile-info > div {
     display: grid;
     grid-template-columns: 70px 1fr;
     gap: 12px;

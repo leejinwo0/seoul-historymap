@@ -11,31 +11,30 @@
     <meta property="og:title" content="서울 히스토리맵, 1919년 3월 그날의 발자취" />
     <meta property="og:description" content="스마트서울맵으로 되짚는 3·1운동의 현장과 발자취" />
 
-    <!-- 파비콘: 빈 data URI 지정 (브라우저 기본 favicon.ico 자동 요청 및 404 오류 차단, 아이콘 미표시) -->
+    <!-- 빈 data URI: favicon.ico 자동 요청 404 차단 -->
     <link rel="icon" href="data:," />
 
-    <!-- 웹폰트: Noto Sans KR 가변 글꼴 로컬 파일 (fontsource 5.3.1, 유니코드 범위 분할 woff2, 폐쇄망 대응 Google Fonts 미사용) -->
-    <link rel="stylesheet" href="lib/noto-sans-kr/index.css" />
+    <!-- 폐쇄망 대응: 폰트·Leaflet 로컬 파일 사용 -->
+    <link rel="stylesheet" href="vendor/noto-sans-kr/index.css" />
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+    <script src="vendor/leaflet/leaflet.js"></script>
 
-    <!-- 지도 라이브러리: Leaflet 1.9.4 로컬 파일 (스마트서울맵 OpenAPI · 오픈스트리트맵 공용, 폐쇄망 대응 CDN 미사용) -->
-    <link rel="stylesheet" href="lib/leaflet/leaflet.css" />
-    <script src="lib/leaflet/leaflet.js"></script>
-
-    <!-- 스타일: 토큰 → 기본 → 레이아웃 → 섹션별 (PC·모바일 공용 반응형) -->
+    <!-- 로드 순서 유지: 토큰 → 기본 → 레이아웃 → 헤더·푸터 → 섹션 -->
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/layout.css" />
-    <link rel="stylesheet" href="css/sections/s0-hero.css" />
-    <link rel="stylesheet" href="css/sections/s1-era.css" />
-    <link rel="stylesheet" href="css/sections/s2-pledge.css" />
-    <link rel="stylesheet" href="css/sections/s3-routes.css" />
-    <link rel="stylesheet" href="css/sections/s4-places.css" />
-    <link rel="stylesheet" href="css/sections/s5-activists.css" />
-    <link rel="stylesheet" href="css/sections/s6-legacy.css" />
+    <link rel="stylesheet" href="css/layout/header.css" />
+    <link rel="stylesheet" href="css/layout/footer.css" />
+    <link rel="stylesheet" href="css/sections/00-intro.css" />
+    <link rel="stylesheet" href="css/sections/01-background.css" />
+    <link rel="stylesheet" href="css/sections/02-preparation.css" />
+    <link rel="stylesheet" href="css/sections/03-routes.css" />
+    <link rel="stylesheet" href="css/sections/04-sites.css" />
+    <link rel="stylesheet" href="css/sections/05-activists.css" />
+    <link rel="stylesheet" href="css/sections/06-legacy.css" />
 </head>
 
 <body>
-    <!-- 상단 플로팅 내비게이션 -->
     <header class="top-nav">
         <a class="top-nav-logo" href="#section-0"><span class="brand-mark">3·1</span><span class="top-nav-name">서울 히스토리맵, 1919년 3월 그날의 발자취</span></a>
         <nav class="top-nav-menu" aria-label="챕터 바로가기">
@@ -49,11 +48,10 @@
     </header>
 
     <main class="page">
-        <!-- [00] 인트로: 기미독립선언서 전체 배경 + 가운데 타이틀 -->
+        <!-- [00] 인트로 -->
         <section class="sheet hero" id="section-0" data-section="0">
-            <!-- 기미독립선언서 전체 배경 (천천히 확대되는 켄 번스 효과) -->
             <div class="hero-bg" aria-hidden="true">
-                <img src="assets/images/history/march-first-walk/declaration-of-independence.jpg" alt="" decoding="async" />
+                <img src="assets/images/history/artifacts/declaration-of-independence.jpg" alt="" decoding="async" />
             </div>
             <div class="hero-copy">
                 <p class="eyebrow eyebrow-dot">서울 히스토리맵, 1919년 3월 그날의 발자취</p>
@@ -66,7 +64,7 @@
             </div>
         </section>
 
-        <!-- 데이터 출처 + 수치 띠 (data-stat: 섹션 JS가 API 건수로 갱신, 로드 전 '-' 표시) -->
+        <!-- data-stat: 섹션 JS가 API 건수로 갱신 -->
         <section class="stats-band" aria-label="스토리맵 데이터 요약">
             <p class="stats-caption">숫자로 보는<br />1919년 3월의 서울</p>
             <dl class="stats-grid">
@@ -93,7 +91,7 @@
             </dl>
         </section>
 
-        <!-- [01] 시대의 부름: 배경 카드 4종 + 세계지도 -->
+        <!-- [01] 시대의 부름 -->
         <section class="sheet" id="section-1" data-section="1">
             <header class="sec-head">
                 <div class="sec-head-main">
@@ -110,7 +108,7 @@
             </div>
         </section>
 
-        <!-- [02] 거사의 맹세: 스테퍼·진행 막대·상세 카드 + 지도 -->
+        <!-- [02] 거사의 맹세 -->
         <section class="sheet" id="section-2" data-section="2">
             <header class="sec-head">
                 <div class="sec-head-main">
@@ -126,12 +124,11 @@
             </header>
             <div class="pledge">
                 <div class="pledge-side">
-                    <!-- 이전/다음 스테퍼 + 단계 진행 막대 (PC·모바일 공통) -->
                     <div class="pledge-stepper">
                         <button type="button" class="pledge-stepper-arrow" id="s2-prev" aria-label="이전 장소">‹</button>
                         <div class="pledge-stepper-text">
                             <span class="pledge-stepper-count"><b id="s2-step-num">01</b> / <span id="s2-step-total">09</span></span>
-                            <!-- 장소명 + 더보기(모바일 전용: 상세 카드 하단 시트 열기) -->
+                            <!-- 더보기: 모바일 전용, 하단 시트 열기 -->
                             <span class="pledge-stepper-line"><span class="pledge-stepper-name" id="s2-step-name" aria-live="polite"></span><button type="button" class="pledge-stepper-more" id="s2-more">더보기</button></span>
                         </div>
                         <button type="button" class="pledge-stepper-arrow" id="s2-next" aria-label="다음 장소">›</button>
@@ -147,7 +144,7 @@
             </div>
         </section>
 
-        <!-- [03] 함성의 궤적: 구분 탭·경로 카드 + 지도(정보·크게 보기·재생 패널) -->
+        <!-- [03] 함성의 궤적 -->
         <section class="sheet" id="section-3" data-section="3">
             <header class="sec-head">
                 <div class="sec-head-main">
@@ -174,13 +171,10 @@
                 </div>
                 <div class="map-frame routes-map">
                     <div id="map-s3" class="map-canvas"></div>
-                    <!-- 현재 경로 정보 -->
                     <div class="glass-card route-info" id="s3-info" aria-live="polite"></div>
-                    <!-- 크게 보기 (팝업 전환) -->
                     <div class="glass-card route-zoom">
                         <button type="button" id="s3-expand" aria-label="지도 크게 보기">⤢</button>
                     </div>
-                    <!-- 경로 재생 -->
                     <div class="glass-card route-player">
                         <button type="button" class="route-play" id="s3-play" aria-label="경로 재생"><i aria-hidden="true"></i></button>
                         <div class="route-progress">
@@ -192,7 +186,7 @@
             </div>
         </section>
 
-        <!-- [04] 역사의 현장: 필터 카드·장소 목록 + 지도 + 하단 수치 -->
+        <!-- [04] 역사의 현장 -->
         <section class="sheet" id="section-4" data-section="4">
             <header class="sec-head">
                 <div class="sec-head-main">
@@ -242,7 +236,7 @@
             </dl>
         </section>
 
-        <!-- [05] 독립의 별들: 검색 바 + 인물 카드 줄 + 지도·인물 프로필 -->
+        <!-- [05] 독립의 별들 -->
         <section class="sheet" id="section-5" data-section="5">
             <header class="sec-head">
                 <div class="sec-head-main">
@@ -281,7 +275,7 @@
             </div>
         </section>
 
-        <!-- [06] 남겨진 유산: 헌법 전문 + 역사적 의의 3종(펼침) -->
+        <!-- [06] 남겨진 유산 -->
         <section class="sheet" id="section-6" data-section="6">
             <header class="sec-head">
                 <div class="sec-head-main">
@@ -298,7 +292,6 @@
             </div>
         </section>
 
-        <!-- CTA(스마트서울맵 바로가기) -->
         <section class="cta" aria-label="스마트서울맵 바로가기">
             <div class="cta-content">
                 <p class="eyebrow eyebrow-gold eyebrow-center">1919 → 2026</p>
@@ -307,7 +300,6 @@
             </div>
         </section>
 
-        <!-- 푸터: 지도 · 자료 출처 -->
         <footer class="site-footer">
             <div class="footer-top">
                 <div class="footer-brand">
@@ -341,18 +333,16 @@
         </footer>
     </main>
 
-    <!-- TOP 버튼 -->
     <button type="button" class="floating-top-btn" id="backToTopBtn" aria-label="맨 위로"><span class="icon icon-chevron-up" aria-hidden="true"></span><span>TOP</span></button>
 
-    <!-- 전역 이미지 확대 모달 -->
     <div id="image-modal" class="global-modal" role="dialog" aria-modal="true" aria-label="이미지 확대 보기">
         <button type="button" class="close-modal" aria-label="닫기">&times;</button>
         <img class="global-modal-content" id="img-in-modal" alt="" />
         <div id="caption-modal"></div>
     </div>
 
-    <!-- API 키(CONFIG) → 진입점 모듈 -->
-    <script src="services/config.js"></script>
+    <!-- config.js(전역 CONFIG)를 main.js보다 먼저 로드 -->
+    <script src="js/config.js"></script>
     <script type="module" src="js/main.js"></script>
 </body>
 

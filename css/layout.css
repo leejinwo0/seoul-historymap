@@ -1,4 +1,4 @@
-/* 레이아웃 공통: 섹션 패널(sheet) · 상단 내비 · 섹션 헤더 · 버튼·칩 · 유리 카드·지도 프레임 · 수치 띠 · CTA · 푸터 / 반응형 기준: 1560px(메뉴 가운데 고정 해제) · 1180px(로고 문구 숨김) · 1024px(태블릿·모바일 배치) · 768px(모바일 간격) · 480px(소형 화면) */
+/* 레이아웃 공통: 섹션 패널(sheet) · 섹션 헤더 · 버튼·칩 · 유리 카드·지도 프레임 · 수치 띠 / 상단 내비는 layout/header.css, CTA·푸터는 layout/footer.css / 반응형 기준: 1024px(태블릿·모바일 배치) · 768px(모바일 간격) */
 /* ---------- 1. 페이지 · 섹션 패널 ---------- */
 /* 페이지 바깥 여백 */
 .page {
@@ -15,37 +15,6 @@
     overflow: clip;
 }
 
-/* ---------- 2. 상단 플로팅 내비 (로고 + 섹션 메뉴) ---------- */
-.top-nav {
-    position: fixed;
-    top: 32px;
-    left: calc(var(--sheet-gap) + 28px);
-    right: calc(var(--sheet-gap) + 28px);
-    z-index: var(--z-nav);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4);
-    pointer-events: none;
-    /* 바 여백 영역 클릭 통과 → 지도 조작 유지 */
-}
-
-.top-nav>* {
-    pointer-events: auto;
-}
-
-/* 좌측 로고 */
-.top-nav-logo {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    padding: 6px 16px 6px 6px;
-    border-radius: var(--radius-pill);
-    font-weight: 700;
-    text-decoration: none;
-    transition: background-color var(--dur-base) ease;
-}
-
 /* '3·1' 빨간 사각 로고 (상단 내비 · 푸터 공용) */
 .brand-mark {
     display: inline-grid;
@@ -60,54 +29,7 @@
     font-weight: 800;
 }
 
-/* 가운데 섹션 메뉴 */
-.top-nav-menu {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 2px;
-    padding: 5px;
-    border: 1px solid var(--sheet-line);
-    border-radius: var(--radius-pill);
-    background: rgba(var(--cream-rgb), 0.06);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    transition: background-color var(--dur-base) ease;
-}
-
-/* 메뉴 글자: 좌측 사이트명과 같은 색·굵기, 크기는 사이트명(16px)보다 작은 14px */
-.top-nav-link {
-    padding: var(--space-2) 15px;
-    border-radius: var(--radius-pill);
-    color: var(--cream);
-    font-size: var(--fs-sm);
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-    transition:
-        background-color var(--dur-base) ease,
-        color var(--dur-base) ease;
-}
-
-.top-nav-link:hover {
-    background: rgba(var(--cream-rgb), 0.1);
-}
-
-/* 현재 보고 있는 섹션 (uiUtils.js 스크롤 위치 기준 부여) */
-.top-nav-link.active {
-    background: var(--cream);
-    color: var(--ink);
-}
-
-/* 스크롤 80px 이후: 배경 진하게 (uiUtils.js .is-scrolled) */
-.top-nav.is-scrolled .top-nav-menu,
-.top-nav.is-scrolled .top-nav-logo {
-    border-color: rgba(var(--cream-rgb), 0.12);
-    background: rgba(var(--umber-rgb), 0.88);
-}
-
-/* ---------- 3. 소제목 라벨 · 섹션 헤더 ---------- */
+/* ---------- 2. 소제목 라벨 · 섹션 헤더 ---------- */
 /* 섹션 제목 위 작은 라벨 (예: '01 · 시대의 부름') */
 .eyebrow {
     color: var(--red-light);
@@ -172,7 +94,7 @@
     word-break: break-all;
 }
 
-/* ---------- 4. 버튼 · 칩 ---------- */
+/* ---------- 3. 버튼 · 칩 ---------- */
 /* 버튼 묶음: 가로 배치, 줄바꿈 허용 */
 .btn-row,
 .chip-row,
@@ -286,7 +208,7 @@
     color: var(--ink);
 }
 
-/* ---------- 5. 유리 카드 · 지도 프레임 ---------- */
+/* ---------- 4. 유리 카드 · 지도 프레임 ---------- */
 /* 반투명 블러 패널 (섹션3 지도 위 패널) */
 .glass-card {
     border: 1px solid rgba(var(--cream-rgb), 0.14);
@@ -339,7 +261,7 @@
     background: var(--gold);
 }
 
-/* ---------- 6. 수치 띠 (히어로 아래 빨간 통계 영역): 좌측 문구 | 수치 5칸(칸 사이 세로 구분선), 글자 전체 흰색 ---------- */
+/* ---------- 5. 수치 띠 (인트로 아래 빨간 통계 영역): 좌측 문구 | 수치 5칸(칸 사이 세로 구분선), 글자 전체 흰색 ---------- */
 .stats-band {
     display: grid;
     grid-template-columns: minmax(150px, 1fr) 5fr;
@@ -367,7 +289,7 @@
     grid-template-columns: repeat(5, 1fr);
 }
 
-.stats-grid>div {
+.stats-grid > div {
     position: relative;
     display: flex;
     flex-direction: column-reverse;
@@ -376,7 +298,7 @@
 }
 
 /* 수치 칸 사이 세로 구분선: 칸 높이 가운데 짧은 반투명 흰 선 */
-.stats-grid>div+div::before {
+.stats-grid > div + div::before {
     content: "";
     position: absolute;
     top: 50%;
@@ -402,217 +324,9 @@
     font-size: 12px;
 }
 
-/* ---------- 7. CTA · 푸터 ---------- */
-/* 페이지 하단 '지도 위에서 그날을 다시 걸어보세요' 영역 */
-.cta {
-    position: relative;
-    margin-bottom: var(--sheet-gap);
-    padding: 120px var(--sheet-pad-x) 110px;
-    border-radius: var(--sheet-radius);
-    text-align: center;
-    overflow: hidden;
-    isolation: isolate;
-}
-
-.cta::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(ellipse at 50% 60%, rgba(var(--red-rgb), 0.55), rgba(var(--ink-rgb), 0.85) 70%);
-}
-
-.cta-title {
-    margin: var(--space-4) 0 34px;
-    font-family: var(--font-serif);
-    font-size: clamp(2.2rem, 3.8vw, 3.4rem);
-    font-weight: 400;
-    line-height: 1.25;
-    letter-spacing: -0.04em;
-}
-
-/* 푸터: 좌측 로고 | 지도 | 자료 출처 */
-.site-footer {
-    padding: 60px var(--sheet-pad-x) 30px;
-    border-radius: var(--sheet-radius);
-    background: var(--sheet-bg);
-}
-
-.footer-top {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: var(--space-8);
-}
-
-.footer-top .footer-col {
-    text-align: center;
-}
-
-.footer-logo {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    font-weight: 700;
-}
-
-.footer-slogan {
-    margin-top: 18px;
-    font-family: var(--font-serif);
-    font-size: 28px;
-    line-height: 1.35;
-}
-
-.footer-col h3 {
-    margin-bottom: 14px;
-    color: var(--gold-light);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.footer-col li {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 2.1;
-}
-
-/* 항목 보조 설명 (지도 종류 · 테마 이름) */
-.footer-col li small {
-    display: block;
-    color: var(--text-faint);
-    font-size: 11.5px;
-    line-height: 1.6;
-}
-
-.footer-col li+li {
-    margin-top: 6px;
-}
-
-/* 푸터 하단: 왼쪽 소개 문장 2줄, 오른쪽 copyright */
-.footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 32px;
-    margin-top: 32px;
-    padding-top: 24px;
-    border-top: 1px solid var(--sheet-line);
-}
-
-.footer-info {
-    display: grid;
-    gap: 4px;
-    min-width: 0;
-}
-
-.footer-note {
-    color: var(--text-soft);
-    font-size: 12.5px;
-    line-height: 1.6;
-}
-
-.footer-copy {
-    flex-shrink: 0;
-    color: var(--muted);
-    font-size: 11.5px;
-}
-
-@media (max-width: 768px) {
-    .footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 18px;
-    }
-}
-
-/* ---------- 8. 반응형 ---------- */
-/* 1560px 이하: 메뉴 가운데 고정(absolute) 해제 → 로고 오른쪽 배치, 사이트명 말줄임 (로고·메뉴 겹침 방지) */
-@media (max-width: 1560px) {
-    .top-nav-menu {
-        position: static;
-        transform: none;
-        flex: none;
-    }
-
-    .top-nav-logo {
-        min-width: 0;
-    }
-
-    .top-nav-name {
-        min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
-}
-
-/* 1180px 이하: 로고 문구 숨김, 메뉴 간격 축소 */
-@media (max-width: 1180px) {
-    .top-nav-name {
-        display: none;
-    }
-
-    .top-nav-link {
-        padding: var(--space-2) 11px;
-    }
-}
-
-/* 1024px 이하 (태블릿·모바일): 상단 바(로고 + 사이트명) 상단 고정, 메뉴 하단 고정, 헤더·푸터 1~2열 */
+/* ---------- 6. 반응형 ---------- */
+/* 1024px 이하 (태블릿·모바일): 섹션 헤더 1열, TOP 버튼 하단 메뉴 위로 이동 */
 @media (max-width: 1024px) {
-
-    /* 상단 바: 하단 메뉴와 동일하게 화면 고정 (상단 12px 띄움, 스크롤 시에도 유지) */
-    .top-nav {
-        top: calc(12px + env(safe-area-inset-top));
-        left: 12px;
-        right: 12px;
-    }
-
-    /* 메뉴: 하단 고정 가로 스크롤 바로 이동 */
-    .top-nav-menu {
-        position: fixed;
-        left: 12px;
-        right: 12px;
-        bottom: calc(12px + env(safe-area-inset-bottom));
-        transform: none;
-        justify-content: flex-start;
-        overflow-x: auto;
-        scrollbar-width: none;
-        background: rgba(var(--umber-rgb), 0.9);
-    }
-
-    .top-nav-menu::-webkit-scrollbar {
-        display: none;
-    }
-
-    /* 하단 메뉴 글자: 상단 사이트명(14px)보다 작은 13px */
-    .top-nav-link {
-        font-size: 13px;
-    }
-
-    /* 상단 바 모양: 하단 메뉴와 동일 (알약형 · 얇은 테두리 · 반투명 블러 배경) */
-    .top-nav-logo,
-    .top-nav.is-scrolled .top-nav-logo {
-        flex: 1;
-        justify-content: center;
-        /* 마크 + 사이트명 가운데 정렬 */
-        min-width: 0;
-        padding: 5px 16px;
-        border: 1px solid var(--sheet-line);
-        border-radius: var(--radius-pill);
-        background: rgba(var(--umber-rgb), 0.9);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-    }
-
-    /* 사이트명: 한 줄 고정, 좁은 화면에서 말줄임 */
-    .top-nav-name {
-        display: block;
-        min-width: 0;
-        overflow: hidden;
-        font-size: 14px;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
-
     /* TOP 버튼: 하단 메뉴 위로 이동 */
     .floating-top-btn {
         bottom: calc(76px + env(safe-area-inset-bottom));
@@ -624,19 +338,6 @@
     .sec-head {
         grid-template-columns: 1fr;
         margin-bottom: 36px;
-    }
-
-    .footer-top {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .footer-top .footer-col {
-        text-align: left;
-    }
-
-    .site-footer {
-        padding-bottom: 96px;
-        /* 하단 고정 메뉴 높이 확보 */
     }
 }
 
@@ -664,7 +365,7 @@
         font-size: clamp(1.6rem, 7vw, 2.4rem);
     }
 
-    .stats-grid>div+div::before {
+    .stats-grid > div + div::before {
         height: 44px;
     }
 
@@ -673,20 +374,5 @@
         font-size: 10.5px;
         line-height: 1.4;
         word-break: keep-all;
-    }
-
-    .cta {
-        padding: 80px var(--sheet-pad-x) 72px;
-    }
-
-    .footer-slogan {
-        font-size: 22px;
-    }
-}
-
-/* 480px 이하 (소형 화면): 푸터 1열 */
-@media (max-width: 480px) {
-    .footer-top {
-        grid-template-columns: 1fr;
     }
 }

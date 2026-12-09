@@ -46,7 +46,7 @@
     line-height: 1.4;
 }
 
-/* 장소 성격 부제 (s2-pledge.js STEP_SUBTITLES): 사진 위 가운데, 좌우 금색 선 장식 */
+/* 장소 성격 부제 (02-preparation.js STEP_SUBTITLES): 사진 위 가운데, 좌우 금색 선 장식 */
 .pledge-sub {
     display: flex;
     align-items: center;
@@ -77,7 +77,7 @@
     background: linear-gradient(90deg, rgba(var(--gold-rgb), 0.6), transparent);
 }
 
-.pledge-sub+.pledge-gallery {
+.pledge-sub + .pledge-gallery {
     margin-top: 12px;
 }
 
@@ -88,11 +88,11 @@
 }
 
 /* 제목 숨김 후 첫 요소(부제 · 사진 또는 주소) 위쪽 여백 제거 */
-.pledge-side .pledge-title+* {
+.pledge-side .pledge-title + * {
     margin-top: 0;
 }
 
-/* 사진 슬라이드 (s2-pledge.js initGallery): 1장씩 가로 넘김, 좌우 이전/다음 버튼 · 우측 상단 순서 표시 */
+/* 사진 슬라이드 (02-preparation.js initGallery): 1장씩 가로 넘김, 좌우 이전/다음 버튼 · 우측 상단 순서 표시 */
 .pledge-gallery {
     position: relative;
     margin-top: 16px;
@@ -203,7 +203,7 @@
     line-height: 1.9;
 }
 
-.addr-box>div {
+.addr-box > div {
     display: flex;
     gap: var(--space-2);
 }
@@ -214,7 +214,7 @@
     font-weight: 600;
 }
 
-/* 상세 항목: COT_NAME_xx 항목명 + 목록 또는 문단 (s2-pledge.js fieldBodyHtml) */
+/* 상세 항목: COT_NAME_xx 항목명 + 목록 또는 문단 (02-preparation.js fieldBodyHtml) */
 .pledge-sec {
     margin-top: 18px;
     padding-top: 14px;
@@ -253,7 +253,7 @@
     line-height: 1.85;
 }
 
-/* 자세히 보기 버튼: 카드 폭 전체, 클릭 시 나머지 상세 항목 펼침 (s2-pledge.js) */
+/* 자세히 보기 버튼: 카드 폭 전체, 클릭 시 나머지 상세 항목 펼침 (02-preparation.js) */
 .pledge-more-btn {
     display: block;
     width: 100%;
@@ -278,7 +278,7 @@
     margin-top: 20px;
 }
 
-/* ---------- 사진 확대 모달 넘김 (s2-pledge.js initPhotoModal, .global-modal.is-gallery) ---------- */
+/* ---------- 사진 확대 모달 넘김 (02-preparation.js initPhotoModal, .global-modal.is-gallery) ---------- */
 /* 넘김 표시: 섹션2 사진 확대 시에만 표시 */
 .global-modal:not(.is-gallery) .photo-modal-nav {
     display: none;
@@ -376,7 +376,7 @@
     transform: scale(1.35);
 }
 
-/* 연결선 진행 방향 화살표 (s2-pledge.js drawPaths): 오른쪽 방향 삼각형 기준 --rot 각도 회전, .leaflet-container 추가로 Leaflet 기본 divIcon 배경·테두리 재정의 */
+/* 연결선 진행 방향 화살표 (02-preparation.js drawPaths): 오른쪽 방향 삼각형 기준 --rot 각도 회전, .leaflet-container 추가로 Leaflet 기본 divIcon 배경·테두리 재정의 */
 .leaflet-container .path-arrow-wrap {
     display: grid;
     place-items: center;

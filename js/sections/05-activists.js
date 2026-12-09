@@ -7,16 +7,16 @@
 // 마커: 기본 노란색, 선택 인물만 파란색 (선택 해제 시 노란색 복귀) / 호버: 인물명 툴팁 (확대 상태에서는 미표시)
 // 선택 팝업(인물명): 우측 상단 X 클릭 시 팝업만 닫힘, 같은 인물 재클릭 시 팝업 표시 중이면 전체 보기 / 닫힌 상태면 팝업 재표시
 // 전체 보기 버튼: 인물 선택 상태 또는 기본 줌보다 확대된 상태에서 표시
-// 우측 하단 보기 컨트롤: 전체 보기(선택 해제 + 전체 범위 복귀) + 확대/축소 (mapUtils.js)
+// 우측 하단 보기 컨트롤: 전체 보기(선택 해제 + 전체 범위 복귀) + 확대/축소 (map.js)
 // 지도 크기 변경(모바일 배치 전환 등) 시 선택 인물 없으면 전체 보기 재적용
 // 지도 이동: 줌 변경 시 애니메이션 미사용 (스마트서울맵 타일 다단계 줌 애니메이션 중 검은 화면 발생), 같은 줌 이동만 애니메이션 적용
 // 인물 선택 줌: 선택 인물이 있는 상태면 현재 줌 유지(확대·축소 공통) + 중심만 이동, 선택 인물 없는 상태(전체 보기)면 FOCUS_ZOOM 이상으로 이동
 // 초성 칩: 해당 초성 인물이 없는 칩은 비활성(disabled)
-import { fetchDailyLifeData, MAP_ENDPOINTS } from "../../services/mapService.js";
-import { createStoryMap } from "../utils/mapUtils.js";
-import { getInitialConsonant, setStat, toSafeImageUrl } from "../utils/uiUtils.js";
+import { fetchDailyLifeData, MAP_ENDPOINTS } from "../services/map-api.js";
+import { createStoryMap } from "../utils/map.js";
+import { getInitialConsonant, setStat, toSafeImageUrl } from "../utils/ui.js";
 
-// 초성 필터 칩 목록 (쌍자음은 기본 자음으로 통합: uiUtils.js getInitialConsonant)
+// 초성 필터 칩 목록 (쌍자음은 기본 자음으로 통합: ui.js getInitialConsonant)
 const CONSONANTS = ["ㄱ", "ㄴ", "ㄷ", "ㄹ", "ㅁ", "ㅂ", "ㅅ", "ㅇ", "ㅈ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
 
 // 전체 보기 최대 줌 / 인물 선택 시 최소 줌

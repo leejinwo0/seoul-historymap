@@ -1,5 +1,5 @@
 /* 01 시대의 부름: 배경 카드 4종 + 세계지도(OSM) */
-// 데이터: /js/data/history-data.js S1_ERA
+// 데이터: js/data/content.js S1_ERA
 // 카드: 제목 · 영문/장소 → 사진 → 설명 순, 이미지 클릭 시 전역 확대 모달, 이미지 로드 실패 시 사진 영역 숨김
 // 세계지도: OpenStreetMap 타일, 카드 4곳 번호 마커 + 장소명·주소 상시 라벨 (PC) (서울 2곳 상자 좌우 분리·꼬리 마커 위, 도쿄 아래 배치, 모바일 미표시)
 // 마커·카드 클릭: 해당 위치 확대 + 카드·마커 강조(빨간색), 선택된 카드·마커 재클릭 시 팝업 표시 중이면 선택 해제 + 전체 보기 복귀 / 팝업 닫힌 상태면 팝업만 다시 표시
@@ -7,13 +7,13 @@
 // 확대 상태(전체 보기 줌 초과): 상시 라벨 숨김 + 보기 컨트롤 표시 (전체 보기 화면에서는 보기 컨트롤 숨김, PC·모바일 공통) / 전체 보기 축척: 서울 마커 2개(남산·대한문) 좌우 분리 표시
 // 전체 보기 줌 이하로 축소 시 처음 화면(선택 해제 + 전체 보기) 복귀
 // 서울 확대: 서울 지점(1·2번) 선택 또는 서울 범위 확대 시 스마트서울맵(현재지도만, 옛지도 전환 버튼 숨김, 상시 라벨 없음)으로 전환, 일정 줌 미만 축소·전체 보기 시 세계지도 복귀
-// 우측 상단 보기 컨트롤: 전체 보기(선택 해제 + 세계지도 전체 범위 복귀) + 확대/축소 (mapUtils.js), OSM 저작권 표기는 우측 하단
+// 우측 상단 보기 컨트롤: 전체 보기(선택 해제 + 세계지도 전체 범위 복귀) + 확대/축소 (map.js), OSM 저작권 표기는 우측 하단
 // 모바일(560px 이하): 카드 설명 숨김, 선택 마커를 지도 아래쪽(76% 지점)에 배치 + 팝업 축소 (세계지도·스마트서울맵 공통), 보기 컨트롤 축소 표시
 // 모바일 확대·축소 범위: 장소 선택 줌 기준 ±3단계 (선택 해제·다른 장소 선택 시 해제)
 // 모바일 카드 · 마커 · 사진 클릭: 세계지도 이동 없이 확대 모달에 제목 → 위치(장소명·주소) → 상세 지도(서울 1·2번 스마트서울맵 / 3·4번 OSM, 처음 줌 기준 -4단계까지 확대/축소 버튼) → 사진 → 설명 순 표시, 모달 닫힘 시 지도 제거
-import { S1_ERA } from "../data/history-data.js";
-import { addMapViewControl, createStoryMap } from "../utils/mapUtils.js";
-import { MAP_ENDPOINTS } from "../../services/mapService.js";
+import { S1_ERA } from "../data/content.js";
+import { addMapViewControl, createStoryMap } from "../utils/map.js";
+import { MAP_ENDPOINTS } from "../services/map-api.js";
 
 // 마커·카드 클릭 시 장소 확대 줌
 const FOCUS_ZOOM = 15;
@@ -25,7 +25,7 @@ const SPLIT_DIR = { 0: 1, 1: -1 };
 const FIT_MAX_ZOOM = 5;
 // 모바일 기준: 카드 설명 → 사진 확대 모달 표시, 세계지도 여백 축소
 const MOBILE_QUERY = window.matchMedia("(max-width: 560px)");
-// 상시 라벨 위치: 카드 index → 방향 · 위치 보정 (서울 2곳: 라벨 기준점은 좌우 분리된 마커 바로 위 ±17px, 상자만 shift 방향으로 이동 → s1-era.css)
+// 상시 라벨 위치: 카드 index → 방향 · 위치 보정 (서울 2곳: 라벨 기준점은 좌우 분리된 마커 바로 위 ±17px, 상자만 shift 방향으로 이동 → 01-background.css)
 const LABEL_POS = {
     0: { direction: "top", offset: [17, -16], shift: "right" },
     1: { direction: "top", offset: [-17, -16], shift: "left" },
@@ -59,7 +59,7 @@ let modalMap = null;
 const MODAL_ZOOM_RANGE = 4;
 
 /* ---------- 1. 카드 4종 렌더링 + 사진 확대 ---------- */
-export function initEra() {
+export function initBackground() {
     const grid = document.getElementById("s1-era");
     if (!grid) return;
 
@@ -103,11 +103,11 @@ export function initEra() {
 }
 
 /* ---------- 2. 모바일 사진 확대 모달: 제목 → 위치 → 상세 지도 → 사진 → 설명 ---------- */
-// 기본 모달 이미지는 숨김(.is-era → s1-era.css), 사진은 캡션 영역 안 지도 아래에 배치
+// 기본 모달 이미지는 숨김(.is-era → 01-background.css), 사진은 캡션 영역 안 지도 아래에 배치
 function openEraModal(item, index) {
     const modal = document.getElementById("image-modal");
     const place = `<small class="era-modal-place">${item.place}</small>${item.address ? `<small class="era-modal-addr">${item.address}</small>` : ""}`;
-    // 지도 틀(.era-modal-frame): 확대/축소 버튼 배치 기준 (mapUtils.js addMapViewControl → 지도 부모 요소에 추가)
+    // 지도 틀(.era-modal-frame): 확대/축소 버튼 배치 기준 (map.js addMapViewControl → 지도 부모 요소에 추가)
     const mapHtml = item.latlng && typeof L !== "undefined" ? '<div class="era-modal-frame"><div class="era-modal-map" id="era-modal-map"></div></div>' : "";
     window.openGlobalModal(item.imgUrl, `<p class="era-modal-title">${item.caption}</p>${place}${mapHtml}<img class="era-modal-img" src="${item.imgUrl}" alt="${item.caption}"><span class="modal-desc">${item.body}</span>`);
     if (modal) {
@@ -387,7 +387,7 @@ function initEraMap(grid) {
         if (!item.latlng) return;
         const marker = L.marker(item.latlng, { icon: markerIcon(index, SPLIT_DIR[index] || 0), riseOnHover: true }).addTo(map);
         const label = LABEL_POS[index] || { direction: "top", offset: [0, -16] };
-        // 서울 2곳: era-tooltip-to-right / era-tooltip-to-left 클래스로 상자만 좌우 이동 (s1-era.css)
+        // 서울 2곳: era-tooltip-to-right / era-tooltip-to-left 클래스로 상자만 좌우 이동 (01-background.css)
         const shiftClass = label.shift ? ` era-tooltip-to-${label.shift}` : "";
         marker.bindTooltip(`${item.place}<small>${item.address || item.date}</small>`, {
             className: `place-tooltip era-tooltip${shiftClass}`,

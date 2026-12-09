@@ -7,7 +7,7 @@
 ======================================================= */
 
 // 섹션1 카드 이미지 폴더: index.html 기준 상대경로 (img src 사용)
-const IMG = "assets/images/history/march-first-movement";
+const IMG = "assets/images/history/archive";
 
 /* ---------- 01 시대의 부름: 카드 4종 ---------- */
 // date: 사진 우하단 날짜 / en·place: 제목 아래 영문·장소
@@ -20,7 +20,7 @@ export const S1_ERA = [
         place: "남산 통감관저 터",
         address: "서울특별시 중구 예장동 2-1",
         latlng: [37.5562, 126.985],
-        imgUrl: `${IMG}/201-namsan-residence-past.jpg`,
+        imgUrl: `${IMG}/namsan-residence-past.jpg`,
         caption: "남산 총독관저(옛 통감관저)",
         body: "1910년 &lt;한일강제병합조약&gt;이 조인되면서 일제의 식민지 지배가 본격적으로 시작됐다. 남산에 있던 일본 공사관은 1905년 통감부가 설치되면서 통감관저로 바뀌었으며, 1910년 강제병합 이후에는 조선총독의 관저로 사용되었다. 이곳은 일제가 조선 침략의 상징적인 장소 가운데 하나가 되었다.",
     },
@@ -31,7 +31,7 @@ export const S1_ERA = [
         place: "덕수궁 대한문",
         address: "서울특별시 중구 세종대로 99",
         latlng: [37.5650416322942, 126.976542945622],
-        imgUrl: `${IMG}/202-daehanmun-funeral.jpg`,
+        imgUrl: `${IMG}/daehanmun-funeral.jpg`,
         caption: "고종황제 장례식에 대한문 앞에 모인 사람들",
         body: "1919년 1월, 고종 황제가 덕수궁에서 승하했다. 고종 황제가 독살되었다는 소문이 퍼지면서 민중들의 슬픔과 분노는 더욱 커졌고, 이는 독립을 요구하는 만세운동으로 이어졌다. 고종 황제의 장례를 앞둔 3월 1일에 시작된 만세운동은 고종의 장례일(인산일, 3월 3일)을 거치면서 전국적으로 확산됐다.",
     },
@@ -42,7 +42,7 @@ export const S1_ERA = [
         place: "도쿄 YMCA",
         address: "일본 도쿄도 지요다구 사루가쿠초 2-5-5 (재일본한국YMCA)",
         latlng: [35.6989, 139.7544],
-        imgUrl: `${IMG}/203-declaration-feb-8.jpg`,
+        imgUrl: `${IMG}/declaration-feb-8.jpg`,
         caption: "2·8 독립선언서",
         body: "1919년 2월 8일, 일본 도쿄의 한국 유학생 600여 명이 조선기독교청년회관(YMCA)에 모여 조선청년독립단을 결성하고 '2·8 독립선언서'를 발표했다. 도쿄에서 결행된 이 거사는 국내외 민족지도자들을 고무하여 3·1운동의 직접적인 기폭제가 되었다.",
     },
@@ -53,7 +53,7 @@ export const S1_ERA = [
         place: "파리 강화 회의장",
         address: "프랑스 파리 37 Quai d'Orsay (프랑스 외무부)",
         latlng: [48.8627, 2.3165],
-        imgUrl: `${IMG}/204-kim-kyusik-letter.jpg`,
+        imgUrl: `${IMG}/kim-kyusik-letter.jpg`,
         caption: "김규식이 윌슨에게 보낸 편지",
         body: "1919년부터 1920년까지 열린 파리강화회의는 제1차 세계대전의 전후 처리를 논의하기 위한 회의였다. 1918년 미국 대통령 윌슨이 제시한 '민족자결주의'는 식민 지배를 받고 있던 한국인에게 독립에 대한 희망을 불러일으켰고, 국제사회에 한국의 독립을 호소하는 움직임으로 이어졌다.",
     },

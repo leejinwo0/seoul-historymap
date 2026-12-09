@@ -11,9 +11,9 @@
 // 장소 성격 부제: start_번호별 지정(STEP_SUBTITLES), 상세 카드 사진 위 표시 (PC 카드 · 모바일 하단 시트 공통)
 // 이전/다음 스테퍼(단계 번호·장소명) + 거점 수만큼 단계 버튼 진행 막대 표시 (PC·모바일 공통)
 // 모바일(1024px 이하): 지도 팝업 미표시, 상세 카드 숨김 → 마커 클릭 또는 스테퍼 '더보기' 클릭 시 하단 시트로 상세 카드 표시
-import { fetchTimeTravelData, MAP_ENDPOINTS } from "../../services/mapService.js";
-import { createStoryMap } from "../utils/mapUtils.js";
-import { toSafeImageUrl, setStat, openSheet, closeSheet } from "../utils/uiUtils.js";
+import { fetchTimeTravelData, MAP_ENDPOINTS } from "../services/map-api.js";
+import { createStoryMap } from "../utils/map.js";
+import { toSafeImageUrl, setStat, openSheet, closeSheet } from "../utils/ui.js";
 
 // 거점 콘텐츠 ID 형식: start_번호 (번호순 표시)
 const STEP_ID = /^start_(\d+)$/;
@@ -243,7 +243,7 @@ function openPhotoModal(title, photos, index) {
     showModalPhoto();
 }
 
-export async function initPledge() {
+export async function initPreparation() {
     const nav = document.getElementById("s2-nav");
     const card = document.getElementById("s2-card");
 
@@ -355,7 +355,7 @@ export async function initPledge() {
     // 3. 상세 카드 렌더링
     function renderCard(step, index) {
         const mapLink = `https://map.seoul.go.kr/smgis2/poiViewMap?ti=11100550&pi=${step.id}&lang=ko`;
-        // 사진 슬라이드: 1장씩 표시 + 이전/다음 버튼 · 순서 표시 (s2-pledge.css .pledge-gallery), 설명 있으면 사진 아래 표시
+        // 사진 슬라이드: 1장씩 표시 + 이전/다음 버튼 · 순서 표시 (02-preparation.css .pledge-gallery), 설명 있으면 사진 아래 표시
         const slidesHtml = step.photos.map((p, i) => `<figure class="pledge-slide"><button type="button" class="pledge-photo" data-photo="${i}"><img src="${p.url}" alt="${step.title} 사진 ${i + 1}"></button>${p.caption ? `<figcaption class="pledge-photo-cap">${p.caption}</figcaption>` : ""}</figure>`).join("");
         const photoHtml = step.photos.length ? `<div class="pledge-gallery"><div class="pledge-slides">${slidesHtml}</div><button type="button" class="pledge-slide-btn is-prev" aria-label="이전 사진">‹</button><button type="button" class="pledge-slide-btn is-next" aria-label="다음 사진">›</button><span class="pledge-slide-count"></span></div>` : "";
         // 주소 상자: 값 있는 항목만 표시 (rows: [항목명, 값] 목록)

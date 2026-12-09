@@ -118,7 +118,7 @@ ol {
     place-items: center;
 }
 
-/* ---------- 2. 등장 애니메이션 (.reveal → .is-visible, uiUtils.js) ---------- */
+/* ---------- 2. 등장 애니메이션 (.reveal → .is-visible, ui.js) ---------- */
 .reveal {
     opacity: 0;
     transform: translateY(24px);
@@ -147,7 +147,7 @@ ol {
     --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
 }
 
-/* 되돌리기 화살표: 지도 보기 컨트롤 '처음 화면' 버튼 (mapUtils.js) */
+/* 되돌리기 화살표: 지도 보기 컨트롤 '처음 화면' 버튼 (map.js) */
 .icon-reset {
     --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 2.64-6.36L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3C/svg%3E");
 }
@@ -175,7 +175,7 @@ ol {
     background: transparent !important;
 }
 
-/* 기본 저작권 표기 숨김 (섹션1 OSM 표기는 s1-era.css에서 별도 표시) */
+/* 기본 저작권 표기 숨김 (섹션1 OSM 표기는 01-background.css에서 별도 표시) */
 .leaflet-control-attribution {
     display: none !important;
 }
@@ -185,7 +185,7 @@ ol {
     filter: grayscale(100%) brightness(0.95);
 }
 
-/* 현재지도 / 옛지도(경성대지도 · 근세 지형도) 전환 컨트롤 (mapUtils.js 생성) */
+/* 현재지도 / 옛지도(경성대지도 · 근세 지형도) 전환 컨트롤 (map.js 생성) */
 .custom-map-toggle {
     display: flex;
     gap: 2px;
@@ -217,7 +217,7 @@ ol {
     font-weight: 600;
 }
 
-/* 지도 보기 컨트롤: 처음 화면 + 확대/축소 (mapUtils.js addMapViewControl, 지도 틀 기준 우측 하단 배치, 섹션1은 s1-era.css에서 우측 상단) */
+/* 지도 보기 컨트롤: 처음 화면 + 확대/축소 (map.js addMapViewControl, 지도 틀 기준 우측 하단 배치, 섹션1은 01-background.css에서 우측 상단) */
 .map-view-ctrl {
     position: absolute;
     right: var(--space-4);
@@ -272,7 +272,7 @@ ol {
         opacity var(--dur-base) ease;
 }
 
-.map-view-zoom button+button {
+.map-view-zoom button + button {
     border-left: 1px solid var(--sheet-line);
 }
 
@@ -442,7 +442,7 @@ ol {
     color: var(--gold-light);
 }
 
-/* ---------- 6. 이미지 확대 모달 (uiUtils.js openGlobalModal, .is-open) ---------- */
+/* ---------- 6. 이미지 확대 모달 (ui.js openGlobalModal, .is-open) ---------- */
 .global-modal {
     display: none;
     position: fixed;
@@ -566,7 +566,7 @@ ol {
     }
 }
 
-/* ---------- 6-1. 모바일 하단 시트 (uiUtils.js openSheet, 섹션2·4) ---------- */
+/* ---------- 6-1. 모바일 하단 시트 (ui.js openSheet, 섹션2·4) ---------- */
 /* 시트 표시 중 페이지 스크롤 잠금 */
 html.is-sheet-open,
 html.is-sheet-open body {
@@ -631,7 +631,7 @@ html.is-sheet-open body {
 }
 
 /* 시트 안 상세 카드: 카드 테두리·배경 제거 (시트 패널 사용) */
-.info-sheet-body>article {
+.info-sheet-body > article {
     max-height: none;
     padding: 0;
     border: 0;

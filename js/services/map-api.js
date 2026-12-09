@@ -6,7 +6,7 @@
    - 테마 데이터 호출 → GeoJSON 변환
      · 3·1운동 시간여행 테마(11100550): 섹션 2·3·4
      · 3·1운동 생활 속 현장 테마(100173): 섹션 5
-   - API 키: /services/config.js (CONFIG.MAP_API_KEY · CONFIG.THEMA_API_KEY)
+   - API 키: js/config.js (CONFIG.MAP_API_KEY · CONFIG.THEMA_API_KEY)
 ======================================================= */
 
 /* ---------- 1. 옛 지도 (WMS) ---------- */

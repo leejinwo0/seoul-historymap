@@ -1,4 +1,4 @@
-/* 00 인트로 (풀스크린 배경형): 기미독립선언서 전체 배경 + 가운데 타이틀 / 배경: 어둡게 처리한 선언서 이미지, 천천히 확대·이동(켄 번스 효과) / '스토리 시작하기' 옆 '선언서 원본 보기' 보조 버튼 클릭 시 전체 화면 보기 (s0-hero.js) / 모바일(1024px 이하): 같은 구성, 480px 이하 두 버튼 같은 너비 */
+/* 00 인트로 (풀스크린 배경형): 기미독립선언서 전체 배경 + 가운데 타이틀 / 배경: 어둡게 처리한 선언서 이미지, 천천히 확대·이동(켄 번스 효과) / '스토리 시작하기' 옆 '선언서 원본 보기' 보조 버튼 클릭 시 전체 화면 보기 (00-intro.js) / 모바일(1024px 이하): 같은 구성, 480px 이하 두 버튼 같은 너비 */
 .hero {
     display: grid;
     place-items: center;
@@ -51,19 +51,19 @@
     max-width: 760px;
 }
 
-.hero-copy>* {
+.hero-copy > * {
     animation: hero-fade-up 1s var(--ease-out) both;
 }
 
-.hero-copy> :nth-child(2) {
+.hero-copy > :nth-child(2) {
     animation-delay: 0.15s;
 }
 
-.hero-copy> :nth-child(3) {
+.hero-copy > :nth-child(3) {
     animation-delay: 0.3s;
 }
 
-.hero-copy> :nth-child(4) {
+.hero-copy > :nth-child(4) {
     animation-delay: 0.45s;
 }
 

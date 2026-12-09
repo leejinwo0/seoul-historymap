@@ -1,15 +1,16 @@
 /* =======================================================
-   화면 공용 유틸
-   1. 상단 내비 활성 표시 · TOP 버튼 · 등장 애니메이션
-   2. 전역 이미지 확대 모달
-   3. 수치 띠 값 갱신
-   4. 한글 초성 추출 (섹션5 검색)
-   5. 이미지 주소 처리 (섹션2·5)
-   6. 모바일 하단 시트 (섹션2·4)
+   화면 공용 유틸 (main.js · 섹션 JS에서 import)
+   1. 상단 내비 활성 표시 · TOP 버튼 · 등장 애니메이션 (main.js initGlobalUI)
+   2. 전역 이미지 확대 모달 (main.js initGlobalModal)
+   3. 수치 띠 값 갱신 (02-preparation.js · 03-routes.js · 04-sites.js · 05-activists.js)
+   4. 한글 초성 추출 (05-activists.js 검색)
+   5. 이미지 주소 처리 (02-preparation.js · 05-activists.js)
+   6. 모바일 하단 시트 (02-preparation.js · 04-sites.js)
 ======================================================= */
 
 /* =======================================================
    1. 상단 내비 활성 표시 · TOP 버튼 · 등장 애니메이션
+   - 스타일: layout/header.css (.active · .is-scrolled), base.css (.floating-top-btn.show · .reveal.is-visible)
 ======================================================= */
 export function initGlobalUI() {
     const topNav = document.querySelector(".top-nav");
@@ -112,7 +113,8 @@ export function initGlobalUI() {
 
 /* =======================================================
    2. 전역 이미지 확대 모달
-   - 섹션 JS에서 window.openGlobalModal(이미지 URL, 캡션, { full }) 호출
+   - 섹션 JS에서 window.openGlobalModal(이미지 URL, 캡션, { full }) 호출 (00-intro.js · 01-background.js · 02-preparation.js)
+   - 스타일: base.css 6 (.global-modal.is-open · .is-full)
 ======================================================= */
 export function initGlobalModal() {
     const modal = document.getElementById("image-modal");
@@ -150,7 +152,7 @@ export function initGlobalModal() {
 }
 
 /* =======================================================
-   3. 수치 띠 값 갱신 (data-stat 속성 기준)
+   3. 수치 띠 값 갱신 (index.html data-stat 속성 기준)
 ======================================================= */
 export function setStat(key, value) {
     document.querySelectorAll(`[data-stat="${key}"]`).forEach((el) => {
@@ -159,7 +161,7 @@ export function setStat(key, value) {
 }
 
 /* =======================================================
-   4. 한글 문자열 첫 글자 초성 추출 (섹션 5 검색용)
+   4. 한글 문자열 첫 글자 초성 추출 (05-activists.js 초성 필터, 쌍자음 → 기본 자음)
 ======================================================= */
 export function getInitialConsonant(word) {
     if (!word) return "";
@@ -176,7 +178,7 @@ export function getInitialConsonant(word) {
 }
 
 /* =======================================================
-   5. 이미지 주소 처리 (섹션 2·5 공용)
+   5. 이미지 주소 처리 (02-preparation.js · 05-activists.js 공용)
    - 상대경로 → 스마트서울맵 https 절대경로
    - 스마트서울맵 http 주소 → https 전환
    - 외부 이미지 프록시(weserv) 미사용 (폐쇄망 대응, 로드 실패 이미지는 섹션별 error 이벤트로 숨김 처리)
@@ -201,6 +203,7 @@ export function toSafeImageUrl(url) {
    - 페이지 내 기존 요소 전달 시 시트로 이동 후 닫힐 때 원래 위치 복원
    - 닫기: 닫기 버튼 · 배경 클릭 · Esc
    - 이미지 확대 모달(z-modal)보다 아래 배치 → 시트 안 사진 확대 가능
+   - 사용: 02-preparation.js(상세 카드 요소) · 04-sites.js(HTML 문자열), 스타일: base.css 6-1
 ======================================================= */
 let sheet = null;
 let sheetRestore = null;
